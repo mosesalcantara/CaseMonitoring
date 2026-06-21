@@ -14,3 +14,16 @@ model User {
 
   @@map("users")
 }
+
+model Case {
+  id           String   @id @default(ulid())
+  number       Int
+  type         String
+  title        String   @db.Text
+  date_filed   DateTime @db.Date
+  hearing_date DateTime @db.Date
+  orders       String   @db.Text
+  status       String
+
+  @@map("cases")
+}
